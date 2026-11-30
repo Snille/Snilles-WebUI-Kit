@@ -3,6 +3,8 @@
 One look for all of Snille's web apps and services: shared tokens (colours, type,
 spacing, corners), base styles and components, built from the Mimers Brain web UI.
 
+![The kit's preview page: the knobs for theme, skin, accent, icons, fonts and corners, beside a Mimers Brain screen built with the kit](docs/preview.png)
+
 Status: **in use**. The decisions are made (see Decisions on the preview page), and Mimers Brain
 runs on the kit. To move another app to the kit, follow
 [Moving an app to the kit](#moving-an-app-to-the-kit) below.
