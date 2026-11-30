@@ -4,6 +4,7 @@ Newest first.
 
 ## 0.4.0 (2026-11-30)
 
+- The kit is in git, in the private repository Snille/Snilles-WebUI-Kit. The README has a step-by-step guide for moving an app to the kit.
 - The preview lists Lucide icons: the kit's 77, or all 1 544 with the kit's marked. `tools/build_icons.py` also writes `assets/lucide-all.js` for this; it is never copied into an app.
 - `[hidden]` always hides, also on elements the kit gives a display of their own (buttons). Checkbox labels stay on one line.
 - The warning tag is no longer bold, so it looks the same size as the other tags.

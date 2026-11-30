@@ -7,7 +7,8 @@ Status: **in use**. The decisions are made (see Decisions on the preview page), 
 runs on the kit. To move another app to the kit, follow
 [Moving an app to the kit](#moving-an-app-to-the-kit) below.
 
-Version: see [`VERSION`](VERSION).
+Version: see [`VERSION`](VERSION). Repository: https://github.com/Snille/Snilles-WebUI-Kit (private).
+Local checkout: `C:\Users\eripet\Coding\Snilles WebUI Kit`.
 
 ## Files
 
@@ -202,6 +203,12 @@ python -m http.server 8765 --bind 127.0.0.1
 ```
 
 Then open http://127.0.0.1:8765/.
+
+## Changing the kit
+
+Change files here, update `VERSION` and add the entry to `history.md` in the same
+commit, push, then run `tools/copy_kit.py` for each app that should get the
+change and ship that app.
 
 ## Check
 
