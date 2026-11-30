@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-skin="snille" data-icons="lucide" data-font="system" data-corners="round">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snille's WebUI Kit</title>
+<script src="kit/snille-theme.js"></script>
+<script>
+  /* Preview only: the other choices, kept per browser. In an app the skin is fixed in the HTML. */
+  try {
+    const p = JSON.parse(localStorage.getItem("snille-kit-preview-v3") || "{}");
+    for (const k of ["skin", "icons", "font", "corners"]) if (p[k]) document.documentElement.setAttribute("data-" + k, p[k]);
+  } catch {}
+</script>
+<link rel="stylesheet" href="kit/snille.css">
+<style>
+  /* VOICE: a calm workbench page; the kit shows itself, no sales talk.
+     IDEA: a Mimers Brain screen on the bench, with the knobs beside it.
+     PICTURE: the live app mock, under a faint digital rain in the accent colour.
+     COLOUR and TYPE: the kit's own tokens; nothing on this page has its own colours.
+     LAYOUT: knobs + mock first, then tokens, components, icons and fonts, open questions. */
+  html { scroll-padding-top: 72px; }
+  body { overflow-x: clip; }
+  .top { position: sticky; top: 0; z-index: 20; }
+  .band { padding: clamp(24px, 4vw, 48px) max(4vw, 16px); max-width: 1320px; margin: 0 auto; }
+  .band > h2 { font-size: var(--fs-xl); margin-bottom: 4px; }
+  .band > .lead { color: var(--muted); max-width: 70ch; margin-bottom: var(--space-5); }
+
+  .hero-wrap { position: relative; border-bottom: 1px solid var(--line); overflow: hidden; }
+  #rain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .16; pointer-events: none; }
+  :root[data-theme="light"] #rain { opacity: .10; }
+  .hero { position: relative; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-6); align-items: start; }
+  .hero-title { font-size: clamp(30px, 4vw, 44px); line-height: 1.05; text-wrap: balance; margin-bottom: var(--space-3); }
+  .hero .lead { margin-bottom: var(--space-5); }
+  .knobs { display: grid; gap: var(--space-3); background: color-mix(in srgb, var(--panel) 88%, transparent); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-4); }
+  .knob { display: grid; gap: 6px; }
+  .knob-l { font-size: var(--fs-xs); color: var(--muted); }
+  .knob .seg { justify-self: start; flex-wrap: wrap; }
+  .knob-note { font-size: var(--fs-xs); color: var(--muted); }
+
+  .mock { border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; background: var(--bg); box-shadow: var(--shadow); }
+  .mock .app-bar { padding: 10px 16px; }
+  .mock .logo { width: 30px; height: 30px; }
+  .mock-body { display: grid; grid-template-columns: 200px minmax(0, 1fr); min-height: 420px; }
+  .mock aside { background: var(--panel); border-right: 1px solid var(--line); padding: 16px; }
+  .mock-main { padding: 16px 18px; }
+  .searchbar { display: flex; gap: var(--space-2); margin-bottom: var(--space-4); }
+  .searchbar input { flex: 1; min-width: 0; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-4); }
+  .spec { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-4); }
+  .spec > h3 { font-size: var(--fs-md); margin-bottom: var(--space-3); display: flex; align-items: center; gap: 8px; }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+  .row + .row { margin-top: var(--space-3); }
+
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--space-3); }
+  .sw { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--panel); }
+  .sw i { display: block; height: 56px; border-bottom: 1px solid var(--line); }
+  .sw div { padding: 8px 10px; font-size: var(--fs-xs); }
+  .sw b { display: block; font-family: var(--font-mono); font-size: 12.5px; font-weight: 500; color: var(--ink); }
+  .sw span { color: var(--muted); }
+  .pass { color: var(--ok); font-weight: 600; } .fail { color: var(--danger); font-weight: 600; }
+  .scale div { display: flex; align-items: baseline; gap: var(--space-4); padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .scale div:last-child { border-bottom: 0; }
+  .scale code { color: var(--muted); width: 9em; flex: none; }
+  .bars div { display: flex; align-items: center; gap: var(--space-3); margin: 6px 0; font-size: var(--fs-xs); }
+  .bars i { display: block; height: 12px; background: var(--accent); border-radius: 2px; }
+  .bars code { width: 7em; color: var(--muted); }
+  .radii { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+  .radii div { width: 72px; height: 56px; border: 2px solid var(--accent); display: grid; place-items: center; font-size: var(--fs-xs); color: var(--muted); }
+
+  .icon-table td:nth-child(2), .icon-table td:nth-child(3) { font-size: 20px; text-align: center; width: 4.5em; }
+  .icon-table td:nth-child(3) .ic { color: var(--ink); }
+  .icon-table .ic svg { display: block !important; }
+  .specimen { font-size: 15px; }
+  .specimen .big { font-size: 28px; font-weight: 600; line-height: 1.15; margin-bottom: 8px; }
+  .specimen pre { margin-top: 10px; }
+  .f-system { --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace; font-family: var(--font-sans); }
+  .f-open { --font-sans: "Inter", system-ui, sans-serif; --font-mono: "JetBrains Mono", ui-monospace, monospace; font-family: var(--font-sans); }
+  .todo { display: grid; gap: var(--space-3); counter-reset: q; padding: 0; margin: 0; list-style: none; }
+  .todo li { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; }
+  .todo b { display: block; }
+  footer { color: var(--muted); font-size: var(--fs-xs); text-align: center; padding: var(--space-6) 16px; border-top: 1px solid var(--line); }
+
+  /* fold-out list of every icon in the sprite */
+  .all-icons { margin-top: var(--space-5); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+  .all-icons summary { cursor: pointer; padding: var(--space-3) var(--space-4); font-weight: 600; list-style-position: inside; }
+  .all-icons summary:hover { color: var(--accent-text); }
+  .all-icons-body { padding: 0 var(--space-4) var(--space-4); }
+  .all-icons-body input { flex: 1 1 220px; max-width: 320px; }
+  .icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: var(--space-2); margin-top: var(--space-3); }
+  .icon-cell { display: grid; justify-items: center; gap: 6px; min-height: 0; padding: 12px 6px 8px; background: var(--panel-2); color: var(--ink);
+    border: 1px solid var(--line); border-radius: var(--radius-sm); font: 400 var(--fs-xs)/1.2 var(--font-mono); text-align: center; }
+  .icon-cell:hover { border-color: var(--accent); filter: none; }
+  .icon-cell svg { width: 24px; height: 24px; }
+  .icon-cell span { overflow-wrap: anywhere; color: var(--muted); }
+  .icon-cell.in-kit { border-color: var(--accent-dim); }
+  .icon-cell.in-kit span { color: var(--accent-text); }
+  /* favicon proposals */
+  .fav-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-4); }
+  .fav-row { display: flex; flex-wrap: wrap; gap: 14px; margin: 6px 0 14px; }
+  .fav-app { display: grid; justify-items: center; gap: 6px; min-width: 128px; text-align: center; font-size: var(--fs-xs); color: var(--muted); }
+  .fav-sizes { display: flex; align-items: flex-end; gap: 6px; }
+  .fav { display: block; flex: none; }
+  .fav .glyph { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .fav.a .plate { fill: #0b0e0b; stroke: color-mix(in srgb, var(--accent) 35%, #0b0e0b); }
+  .fav.a .glyph { stroke: var(--accent); }
+  .fav.b .plate { fill: var(--accent-fill); stroke: none; }
+  .fav.b .glyph { stroke: var(--on-accent); }
+  .tabstrip { display: flex; gap: 2px; padding: 8px 8px 0; background: #202124; overflow: hidden; }
+  .tabstrip:first-of-type { border-radius: 10px 10px 0 0; }
+  .tabstrip.light { background: #dfe1e5; }
+  .btab { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 0 1 170px; padding: 7px 10px; font: 12px/1.2 system-ui, sans-serif; color: #e8eaed; border-radius: 8px 8px 0 0; white-space: nowrap; overflow: hidden; }
+  .btab.on { background: #35363a; }
+  .tabstrip.light .btab { color: #3c4043; }
+  .tabstrip.light .btab.on { background: #fff; }
+  .btab span { overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 980px) { .hero { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) {
+    .mock-body { grid-template-columns: 1fr; }
+    .mock aside { border-right: 0; border-bottom: 1px solid var(--line); }
+    .app-bar .tabs.wide { display: none; }
+    .scale code { width: 6.5em; }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-bar top">
+  <svg class="logo brand-mark" viewBox="0 0 400 400" role="img" aria-label="Snille"><path transform="translate(0,400) scale(0.1,-0.1)" d="M1729 3506 c-2 -2 -43 -6 -90 -10 -647 -49 -1214 -387 -1444 -860 -105 -216 -139 -385 -138 -696 0 -352 52 -582 180 -800 214 -365 679 -622 1503 -830 304 -76 456 -123 610 -188 88 -37 195 -95 205 -112 4 -6 258 -10 701 -10 l695 0 -7 37 c-41 241 -97 393 -206 558 -150 227 -462 451 -833 600 -164 66 -292 106 -562 175 -370 95 -635 181 -786 255 -151 73 -235 184 -245 324 -16 222 129 398 376 457 130 32 377 23 582 -20 289 -61 553 -178 839 -373 91 -62 130 -83 150 -81 26 3 48 33 272 358 36 52 127 184 202 292 75 108 137 206 137 217 0 27 -99 109 -260 216 -142 94 -266 161 -431 233 -105 46 -363 136 -418 147 -13 2 -47 11 -75 19 -28 8 -67 18 -86 21 -19 3 -53 10 -75 15 -51 11 -167 30 -225 36 -25 3 -58 7 -75 10 -37 6 -490 16 -496 10z"/></svg>
+  <div><h1>Snille's <span>WebUI Kit</span></h1><div class="sub">Preview 0.4 · built from Mimers Brain</div></div>
+  <span class="grow"></span>
+  <nav class="tabs wide"><a href="#tokens">Tokens</a><a href="#components">Components</a><a href="#icons">Icons &amp; fonts</a><a href="#favicons">Favicons</a><a href="#decide">Decisions</a></nav>
+  <button class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch between dark and light">
+    <span class="ic t-dark" data-i="moon" data-e="🌙"></span><span class="ic t-light" data-i="sun" data-e="☀️"></span>
+  </button>
+</header>
+
+<div class="hero-wrap">
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <section class="band hero" id="look">
+    <div>
+      <h2 class="hero-title">One look for every app</h2>
+      <p class="lead">Turn the knobs. The Mimers Brain screen changes at once, and so does every token and component below.</p>
+      <div class="knobs">
+        <div class="knob"><span class="knob-l">Theme</span>
+          <div class="seg" data-knob="theme"><button data-v="dark">Dark</button><button data-v="light">Light</button></div></div>
+        <div class="knob"><span class="knob-l">Skin (set by each app)</span>
+          <div class="seg" data-knob="skin"><button data-v="snille">Snille green</button><button data-v="spectrogon">Spectrogon red</button></div></div>
+        <div class="knob"><span class="knob-l">Accent (each user can pick, like in Mimers Brain)</span>
+          <div class="swatch-row" id="accents">
+            <button class="ghost small" data-accent="">Skin colour</button>
+            <label class="sub" style="margin:0;display:inline-flex;align-items:center;gap:6px">Own <input type="color" id="accent-own" aria-label="Own accent colour"></label>
+          </div></div>
+        <div class="knob"><span class="knob-l">Icons</span>
+          <div class="seg" data-knob="icons"><button data-v="lucide">Lucide</button><button data-v="emoji">Emoji (old)</button></div>
+          </div>
+        <div class="knob"><span class="knob-l">Fonts</span>
+          <div class="seg" data-knob="font"><button data-v="system">System</button><button data-v="inter">Inter + JetBrains Mono</button></div></div>
+        <div class="knob"><span class="knob-l">Corners</span>
+          <div class="seg" data-knob="corners"><button data-v="round">Round</button><button data-v="sharp">Sharp</button></div></div>
+      </div>
+    </div>
+
+    <div class="mock" aria-label="Example: Mimers Brain built with the kit">
+      <div class="app-bar">
+        <img src="assets/mimer.png" class="logo" alt="">
+        <h1>Mimers <span>Brain</span></h1>
+        <span class="grow"></span>
+        <nav class="tabs"><button class="on">Memories</button><button>Stats</button><button>Review</button></nav>
+        <button class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch theme">
+          <span class="ic t-dark" data-i="moon" data-e="🌙"></span><span class="ic t-light" data-i="sun" data-e="☀️"></span>
+        </button>
+      </div>
+      <div class="mock-body">
+        <aside>
+          <div class="facet"><h2><span class="ic" data-i="search" data-e="🔍"></span>Review</h2>
+            <button class="chip">Awaiting <b>3</b></button></div>
+          <div class="facet has-choice"><h2><span class="ic" data-i="bookmark" data-e="🔖"></span>Kind</h2>
+            <button class="chip on">preference <b>14</b></button><button class="chip">decision <b>31</b></button><button class="chip">lesson <b>22</b></button></div>
+          <div class="facet"><h2><span class="ic" data-i="folder" data-e="📁"></span>Project</h2>
+            <button class="chip">mimers-brain <b>88</b></button><button class="chip">esphome <b>19</b></button></div>
+          <div class="facet"><h2><span class="ic" data-i="user" data-e="👤"></span>Person</h2>
+            <button class="chip">Erik <b>120</b></button></div>
+        </aside>
+        <div class="mock-main">
+          <div class="searchbar"><input type="search" placeholder="Search by meaning…" value="dark theme"><button><span class="ic" data-i="search" data-e="🔍"></span>Search</button></div>
+          <article class="card">
+            <div class="meta"><span class="tag accent">preference</span><span class="tag">user-interface</span><span class="tag ok">67%</span></div>
+            <h3>Dark by default, a button for light</h3>
+            <p class="summary">Every app starts dark. A button switches to light, and each browser keeps the choice.</p>
+            <div class="card-foot"><button class="ghost small"><span class="ic" data-i="pencil" data-e="✏️"></span>Edit</button><button class="ghost small"><span class="ic" data-i="history" data-e="🕘"></span>History</button><span class="stamp">2026-11-30 · 4df801cf</span></div>
+          </article>
+          <article class="card warn-edge">
+            <div class="meta"><span class="tag accent">reference</span><span class="tag warn"><span class="ic" data-i="lock" data-e="🔒"></span>vault</span></div>
+            <h3>Where the secrets live</h3>
+            <p class="summary">A pointer only. The value itself is never stored here.</p>
+            <div class="card-foot"><button class="ghost small"><span class="ic" data-i="pencil" data-e="✏️"></span>Edit</button><span class="stamp">2026-10-12 · b219595f</span></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="band" id="tokens">
+  <h2>Tokens</h2>
+  <p class="lead">Tokens are named values. An app uses <code>var(--accent)</code>, never <code>#95c200</code>. Change a token once and every app follows. The contrast figures are measured live, in the theme and skin you picked.</p>
+  <div class="swatches" id="swatches"></div>
+
+  <div class="grid-3" style="margin-top: var(--space-5)">
+    <div class="spec"><h3>Contrast checks</h3><table class="grid" id="contrast"></table></div>
+    <div class="spec"><h3>Type scale</h3><div class="scale" id="scale"></div></div>
+    <div class="spec"><h3>Spacing</h3><div class="bars" id="spacing"></div>
+      <h3 style="margin-top: var(--space-4)">Corners</h3>
+      <div class="radii"><div style="border-radius: var(--radius-sm)">sm</div><div style="border-radius: var(--radius)">md</div><div style="border-radius: var(--radius-lg)">lg</div><div style="border-radius: var(--radius-pill); width: 96px">pill</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="components">
+  <h2>Components</h2>
+  <p class="lead">The parts Mimers Brain already has, tidied into one set. Each one only uses tokens.</p>
+  <div class="grid-3">
+    <div class="spec"><h3>Buttons</h3>
+      <div class="row"><button>Save</button><button class="ghost">Cancel</button><button class="danger"><span class="ic" data-i="trash-2" data-e="🗑️"></span>Delete</button></div>
+      <div class="row"><button class="small">Small</button><button class="ghost small">Small ghost</button><button class="small" disabled>Disabled</button>
+        <button class="icon-btn small" aria-label="Settings"><span class="ic" data-i="settings" data-e="⚙️"></span></button></div>
+    </div>
+    <div class="spec"><h3>Fields</h3>
+      <label for="f1">Title</label><input id="f1" type="text" value="Dark by default" style="width:100%">
+      <label for="f2">Kind</label><select id="f2" style="width:100%"><option>preference</option><option>decision</option></select>
+      <div class="row" style="margin-top: var(--space-3)"><label class="check"><input type="checkbox" checked> Pinned</label><label class="check"><input type="radio" name="r" checked> Open</label><label class="check"><input type="radio" name="r"> Vault</label></div>
+    </div>
+    <div class="spec"><h3>Chips and tags</h3>
+      <div class="row"><button class="chip on">preference <b>14</b></button><button class="chip">decision <b>31</b></button><button class="chip">lesson</button></div>
+      <div class="row"><span class="tag accent">accent</span><span class="tag ok">ok</span><span class="tag warn">warn</span><span class="tag danger">danger</span><span class="tag info">info</span><span class="tag">plain</span></div>
+      <div class="row sub"><span class="dot ok"></span>Online <span class="dot warn"></span>Slow <span class="dot danger"></span>Down</div>
+    </div>
+    <div class="spec"><h3>Alerts</h3>
+      <div class="alert ok"><span class="ic" data-i="circle-check" data-e="✅"></span><div>Saved. 3 memories updated.</div></div>
+      <div class="alert info"><span class="ic" data-i="info" data-e="ℹ️"></span><div>A new model is ready to test.</div></div>
+      <div class="alert warn"><span class="ic" data-i="triangle-alert" data-e="⚠️"></span><div>Two memories may say the opposite.</div></div>
+      <div class="alert danger"><span class="ic" data-i="circle-x" data-e="❌"></span><div>The database did not answer.</div></div>
+    </div>
+    <div class="spec"><h3>Numbers</h3>
+      <div class="kpis"><div class="kpi good"><div class="kpi-v">1 284</div><div class="kpi-l">Memories</div></div><div class="kpi attention"><div class="kpi-v">7</div><div class="kpi-l">To review</div></div></div>
+      <table class="grid" style="margin-top: var(--space-3)"><thead><tr><th>Project</th><th class="num">Memories</th><th class="num">Searches</th></tr></thead>
+        <tbody><tr><td>mimers-brain</td><td class="num">88</td><td class="num">1 204</td></tr><tr><td>esphome</td><td class="num">19</td><td class="num">311</td></tr><tr><td>proxmox</td><td class="num">42</td><td class="num">96</td></tr></tbody></table>
+      <p class="sub" style="margin: 8px 0 0">Sample numbers.</p>
+    </div>
+    <div class="spec"><h3>Dialog and code</h3>
+      <div class="row"><button class="ghost" id="open-dlg"><span class="ic" data-i="panel-top-open" data-e="🪟"></span>Open dialog</button></div>
+      <pre style="margin-top: var(--space-3)"><code>&lt;link rel="stylesheet" href="/kit/snille.css"&gt;
+&lt;script src="/kit/snille-theme.js"&gt;&lt;/script&gt;
+&lt;html data-skin="spectrogon"&gt;</code></pre>
+    </div>
+  </div>
+  <dialog id="dlg"><h3>Delete this memory?</h3><p class="muted">It moves to the archive. You can bring it back later.</p>
+    <div class="actions"><button class="ghost" id="close-dlg">Cancel</button><button class="danger" id="ok-dlg">Delete</button></div></dialog>
+</section>
+
+<section class="band" id="icons">
+  <h2>Icons and fonts</h2>
+  <p class="lead">Today Mimers Brain uses emoji as icons. They look different on Windows, Android and iPhone, and they do not take the accent colour. An open icon set draws the same everywhere and follows the theme.</p>
+  <div class="grid-3">
+    <div class="spec" style="grid-column: span 1"><h3>Mimers Brain icons, today and with Lucide</h3>
+      <table class="grid icon-table"><thead><tr><th>Where</th><th>Today</th><th>Lucide</th></tr></thead><tbody id="icon-rows"></tbody></table></div>
+    <div class="spec"><h3>Fonts: today</h3>
+      <div class="specimen f-system"><div class="big">Mimers Brain 0123456789</div>
+        <p>System font: Segoe UI on Windows, San Francisco on Apple, Roboto on Android. Nothing to load, but each device looks a bit different.</p>
+        <pre><code>search_thoughts("dark theme") → 4df801cf</code></pre></div></div>
+    <div class="spec"><h3>Fonts: open and free</h3>
+      <div class="specimen f-open"><div class="big">Mimers Brain 0123456789</div>
+        <p>Inter for text, JetBrains Mono for code, ids and numbers. Both are free (SIL Open Font License). The same on every device.</p>
+        <pre><code>search_thoughts("dark theme") → 4df801cf</code></pre></div></div>
+  </div>
+  <details class="all-icons" id="all-icons">
+    <summary>Lucide icons <span class="sub" id="icon-count"></span></summary>
+    <div class="all-icons-body">
+      <div class="row"><input type="search" id="icon-filter" placeholder="Filter by name…" aria-label="Filter icons by name">
+        <label class="check"><input type="checkbox" id="icon-kit-only" checked> Only the icons in the kit</label></div>
+      <p class="sub" style="margin: 8px 0 0">Icons with a green frame are in the kit. Click an icon to copy its markup. To add one to the kit, put its name in <code>tools/build_icons.py</code> and run it.</p>
+      <div class="icon-grid" id="icon-grid"></div>
+      <p class="sub" id="icon-copied" aria-live="polite"></p>
+    </div>
+  </details>
+</section>
+
+<section class="band" id="favicons">
+  <h2>Favicons</h2>
+  <p class="lead">Each app gets one symbol in the same line style as the icons, on a rounded plate. The symbol says what the app does. The colour follows the skin, so Spectrogon apps turn red. Plate B is the one in use; A is kept here for comparison.</p>
+  <div class="fav-opts">
+    <div class="spec"><h3>A: dark plate, symbol in the accent</h3>
+      <div class="fav-row" data-fav="a"></div>
+      <div class="tabstrip" data-tabs="a"></div><div class="tabstrip light" data-tabs="a"></div></div>
+    <div class="spec"><h3>B: accent plate, dark symbol (in use)</h3>
+      <div class="fav-row" data-fav="b"></div>
+      <div class="tabstrip" data-tabs="b"></div><div class="tabstrip light" data-tabs="b"></div></div>
+  </div>
+  <p class="sub" style="margin-top: var(--space-3)">Shown at 64, 32 and 16 pixels. The browser tabs are drawn as Chrome draws them, dark and light. <code>tools/build_favicons.py</code> makes the files for each app from <code>favicons/apps.json</code>.</p>
+</section>
+
+<section class="band" id="decide">
+  <h2>Decisions</h2>
+  <p class="lead">What is settled so far.</p>
+  <ol class="todo">
+    <li><b>Decided: Lucide icons.</b><span class="muted">Free (ISC licence), one look on every device, follows the theme colour.</span></li>
+    <li><b>Decided: the system font.</b><span class="muted">Segoe UI on Windows, San Francisco on Apple, Roboto on Android. Nothing to load. Inter + JetBrains Mono stay in the kit as an option (data-font="inter").</span></li>
+    <li><b>Decided: favicons are Lucide symbols on an accent-coloured plate (B).</b><span class="muted">One symbol per app, sharp at 16 px, in the skin's colours.</span></li>
+    <li><b>Decided: the green skin keeps a trace of green in the dark greys.</b><span class="muted">It gives the Matrix feeling without loud colour.</span></li>
+    <li><b>Decided: Spectrogon buttons use a slightly deeper red, #d91a2b.</b><span class="muted">White text on it is 5.1:1. Everything else keeps #f51d30.</span></li>
+  </ol>
+</section>
+
+<footer>Snille's WebUI Kit · preview 0.4 · tokens and components from the Mimers Brain web UI</footer>
+
+<script src="kit/icons.js"></script>
+<script>
+{
+  const root = document.documentElement;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+  /* --- icon rows, then every .ic slot gets its emoji and Lucide glyph --- */
+  const ICONS = [["Review", "search", "🔍"], ["Digest", "pin", "📌"], ["Context", "compass", "🧭"], ["Kind", "bookmark", "🔖"],
+    ["Lifecycle", "hourglass", "⏳"], ["Task status", "circle-check", "✅"], ["Project", "folder", "📁"], ["Topic", "lightbulb", "💡"],
+    ["Person", "user", "👤"], ["System", "settings", "⚙️"], ["Vault", "lock", "🔒"]];
+  $("#icon-rows").innerHTML = ICONS.map(([w, i, e]) =>
+    `<tr><td>${w}</td><td><span style="font-size:20px">${e}</span></td><td><span class="ic" data-i="${i}" data-e=""></span></td></tr>`).join("");
+  /* The icons come from the kit's own sprite, kit/icons.svg: no internet needed. */
+  for (const s of $$(".ic[data-i]")) s.innerHTML =
+    `<span class="em">${s.dataset.e}</span><svg class="lucide" aria-hidden="true"><use href="#lucide-${s.dataset.i}"></use></svg>`;
+
+  /* --- knobs --- */
+  const PREF = "snille-kit-preview-v3";
+  const save = () => { try { localStorage.setItem(PREF, JSON.stringify({ skin: root.dataset.skin, icons: root.dataset.icons, font: root.dataset.font, corners: root.dataset.corners })); } catch {} };
+  const sync = () => {
+    for (const seg of $$("[data-knob]")) for (const b of $$("button", seg)) b.setAttribute("aria-pressed", String(root.dataset[seg.dataset.knob] === b.dataset.v));
+    const acc = SnilleTheme.getAccent();
+    for (const b of $$("#accents [data-accent]")) b.setAttribute("aria-pressed", String((b.dataset.accent || null) === acc));
+    $("#accent-own").value = hex(rgb("accent"));
+    measure(); rainColour();
+  };
+
+  /* --- accent: Mimers Brain's swatches, the skin's own colour, or any colour --- */
+  const SWATCHES = ["#95c200", "#4aa3c7", "#8b7cf6", "#e0a030", "#e05d8a", "#3fb6a8"];
+  $("#accents").insertAdjacentHTML("afterbegin", SWATCHES.map(c =>
+    `<button class="swatch" data-accent="${c}" style="--c:${c}" title="${c}" aria-label="Accent ${c}"></button>`).join(""));
+  $("#accents").addEventListener("click", e => {
+    const b = e.target.closest("[data-accent]"); if (b) SnilleTheme.setAccent(b.dataset.accent || null);
+  });
+  $("#accent-own").addEventListener("input", e => SnilleTheme.setAccent(e.target.value));
+  document.addEventListener("snille:accent", () => sync());
+  for (const seg of $$("[data-knob]")) seg.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const k = seg.dataset.knob;
+    if (k === "theme") SnilleTheme.set(b.dataset.v);
+    else { root.setAttribute("data-" + k, b.dataset.v); save();
+      /* A new skin brings its own colour: an own accent would hide it. */
+      if (k === "skin") SnilleTheme.setAccent(null); }
+    sync();
+  });
+  document.addEventListener("snille:theme", () => sync());
+
+  /* --- live colour values and contrast --- */
+  const probe = document.createElement("i"); probe.style.display = "none"; document.body.append(probe);
+  const ctx = document.createElement("canvas").getContext("2d");
+  const rgb = name => {
+    probe.style.color = `var(--${name})`;
+    const c = getComputedStyle(probe).color;
+    let m = c.match(/^rgba?\(([^)]+)\)/);
+    if (m) return m[1].split(/[\s,/]+/).filter(Boolean).slice(0, 3).map(Number);
+    m = c.match(/color\(srgb ([^)]+)\)/);
+    if (m) return m[1].trim().split(/\s+/).slice(0, 3).map(x => Math.round(Math.min(1, Math.max(0, parseFloat(x))) * 255));
+    ctx.fillStyle = "#000"; ctx.fillStyle = c; const h = ctx.fillStyle;
+    return h[0] === "#" ? [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)) : [0, 0, 0];
+  };
+  const hex = a => "#" + a.map(v => v.toString(16).padStart(2, "0")).join("");
+  const lum = a => { const [r, g, b] = a.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+  const ratio = (a, b) => { const x = lum(rgb(a)), y = lum(rgb(b)); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+
+  const SW = [["bg", "Page background"], ["panel", "Cards, bars, sidebar"], ["panel-2", "Inside a card, chips"], ["line", "Borders, dividers"],
+    ["ink", "Main text"], ["muted", "Secondary text"], ["accent", "Accent: icons, borders, focus"], ["accent-fill", "Behind text: buttons, chips"], ["accent-text", "Accent as text, links"],
+    ["on-accent", "Text on accent"], ["ok", "Success"], ["warn", "Warning, vault"], ["danger", "Error, delete"], ["info", "Information"]];
+  const PAIRS = [["ink", "bg", "Main text", 4.5], ["muted", "panel", "Secondary text", 4.5], ["accent-text", "panel", "Links", 4.5],
+    ["on-accent", "accent-fill", "Button text", 4.5], ["focus", "bg", "Focus ring", 3], ["ok", "panel", "OK text", 4.5],
+    ["warn", "panel", "Warning text", 4.5], ["danger", "panel", "Error text", 4.5], ["info", "panel", "Info text", 4.5]];
+
+  function measure() {
+    $("#swatches").innerHTML = SW.map(([n, u]) =>
+      `<div class="sw"><i style="background:var(--${n})"></i><div><b>--${n}</b>${hex(rgb(n))}<br><span>${u}</span></div></div>`).join("");
+    $("#contrast").innerHTML = "<thead><tr><th>Pair</th><th class='num'>Ratio</th><th class='num'>Need</th></tr></thead><tbody>" +
+      PAIRS.map(([f, b, l, need]) => { const r = ratio(f, b); return `<tr><td>${l}</td><td class="num ${r >= need ? "pass" : "fail"}">${r.toFixed(1)}:1</td><td class="num">${need}:1</td></tr>`; }).join("") + "</tbody>";
+  }
+  $("#scale").innerHTML = [["fs-2xl", "40px", "Hero title", 600], ["fs-xl", "26px", "Section, KPI", 600], ["fs-lg", "19px", "App title", 600],
+    ["fs-md", "15px", "Body text", 400], ["fs-sm", "13.5px", "Help text", 400], ["fs-xs", "12px", "Tags, stamps", 400]]
+    .map(([t, px, l, w]) => `<div><code>--${t} ${px}</code><span style="font-size:var(--${t});font-weight:${w};line-height:1.2">${l}</span></div>`).join("");
+  $("#spacing").innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n => `<div><code>--space-${n}</code><i style="width:var(--space-${n})"></i></div>`).join("");
+
+  /* --- Lucide icons: the kit's own, or all of them (assets/lucide-all.js, loaded when asked for) --- */
+  const kitNames = new Set([...document.querySelectorAll("#snille-icons symbol")].map(x => x.id.replace(/^lucide-/, "")));
+  let allNames = null;
+  const cell = (n, all) => `<button type="button" class="icon-cell${all && kitNames.has(n) ? " in-kit" : ""}" data-name="${n}" title="Copy the markup for ${n}">` +
+    `<svg class="lucide" aria-hidden="true"><use href="#${all ? "all" : "lucide"}-${n}"></use></svg><span>${n}</span></button>`;
+  function filterIcons() {
+    const q = $("#icon-filter").value.trim().toLowerCase();
+    for (const c of $$(".icon-cell")) c.hidden = q && !c.dataset.name.includes(q);
+  }
+  function drawIcons() {
+    const all = !$("#icon-kit-only").checked && allNames;
+    const list = all ? allNames : [...kitNames].sort();
+    $("#icon-count").textContent = all ? `(${allNames.length}, ${kitNames.size} in the kit)` : `(${kitNames.size} in the kit)`;
+    $("#icon-grid").innerHTML = list.map(n => cell(n, !!all)).join("");
+    filterIcons();
+  }
+  function loadAll() {
+    if (allNames) return drawIcons();
+    $("#icon-count").textContent = "(loading all…)";
+    const tag = document.createElement("script");
+    tag.src = "assets/lucide-all.js";
+    tag.onload = () => {
+      const box = document.createElement("div");
+      box.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">${window.LUCIDE_ALL}</svg>`;
+      document.body.prepend(box.firstChild);
+      allNames = [...document.querySelectorAll('symbol[id^="all-"]')].map(x => x.id.slice(4)).sort();
+      drawIcons();
+    };
+    tag.onerror = () => { $("#icon-count").textContent = "(the full list could not load)"; $("#icon-kit-only").checked = true; drawIcons(); };
+    document.body.append(tag);
+  }
+  $("#icon-kit-only").addEventListener("change", e => e.target.checked ? drawIcons() : loadAll());
+  $("#icon-filter").addEventListener("input", filterIcons);
+  $("#icon-grid").addEventListener("click", async e => {
+    const c = e.target.closest(".icon-cell"); if (!c) return;
+    const n = c.dataset.name;
+    const markup = `<svg class="lucide inline"><use href="#lucide-${n}"></use></svg>`;
+    const note = kitNames.has(n) ? "" : ` Not in the kit yet: add "${n}" to tools/build_icons.py.`;
+    try { await navigator.clipboard.writeText(markup); $("#icon-copied").textContent = `Copied: ${markup}${note}`; }
+    catch { $("#icon-copied").textContent = markup + note; }
+  });
+  drawIcons();
+
+  /* --- favicon proposals: one plate per app, drawn from the icon sprite --- */
+  const APPS = [["Avatar Studio", "scan-face"], ["Infrastructure Gateway", "network"], ["Label Service", "printer"],
+    ["Label Studio", "tag"], ["Mimers Brain", "brain"], ["Prompt Studio", "wand-sparkles"], ["Proxmox Notes", "notebook-pen"],
+    ["Storage System", "package"], ["Voice Studio", "mic"], ["Pointer Service", "crosshair"]];
+  /* A 32-unit plate; the 24-unit glyph is drawn at 22 units with a heavier stroke, so it holds at 16 px. */
+  const fav = (v, icon, px) => `<svg class="fav ${v}" width="${px}" height="${px}" viewBox="0 0 32 32" aria-hidden="true">
+    <rect class="plate" x="0.5" y="0.5" width="31" height="31" rx="7.5"/>
+    <use class="glyph" href="#lucide-${icon}" x="5" y="5" width="22" height="22" stroke-width="${px <= 16 ? 2.9 : 2.4}"/></svg>`;
+  for (const row of $$("[data-fav]")) row.innerHTML = APPS.map(([name, i]) =>
+    `<div class="fav-app"><div class="fav-sizes">${fav(row.dataset.fav, i, 64)}${fav(row.dataset.fav, i, 32)}${fav(row.dataset.fav, i, 16)}</div>${name}</div>`).join("");
+  for (const strip of $$("[data-tabs]")) strip.innerHTML = APPS.slice(0, 5).map(([name, i], n) =>
+    `<div class="btab${n === 0 ? " on" : ""}">${fav(strip.dataset.tabs, i, 16)}<span>${name}</span></div>`).join("");
+
+  /* --- dialog --- */
+  const dlg = $("#dlg");
+  $("#open-dlg").addEventListener("click", () => dlg.showModal());
+  for (const id of ["#close-dlg", "#ok-dlg"]) $(id).addEventListener("click", () => dlg.close());
+
+  /* --- digital rain in the accent colour; one still frame when motion is reduced --- */
+  const cv = $("#rain"), g = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const CH = "01アイウエオカキクケコサシスセソ<>{}#$%=+*";
+  let cols = [], fs = 14, colour = "#95c200", bg = "#000", font = "14px monospace", tick = null;
+  /* Read the colours and font once per change, not on every frame. */
+  function rainColour() {
+    const cs = getComputedStyle(root);
+    colour = hex(rgb("accent")); bg = cs.getPropertyValue("--bg").trim() || "#000";
+    font = `${fs}px ${cs.getPropertyValue("--font-mono")}`;
+  }
+  function size() {
+    const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1;
+    cv.width = r.width * d; cv.height = r.height * d; g.setTransform(d, 0, 0, d, 0, 0);
+    cols = Array.from({ length: Math.ceil(r.width / fs) }, () => Math.random() * -40);
+    if (still) { for (let i = 0; i < 60; i++) step(true); }
+  }
+  function step(fill) {
+    const w = cv.width / (devicePixelRatio || 1), h = cv.height / (devicePixelRatio || 1);
+    g.fillStyle = bg;
+    g.globalAlpha = fill ? .25 : .12; g.fillRect(0, 0, w, h); g.globalAlpha = 1;
+    g.fillStyle = colour; g.font = font;
+    cols.forEach((y, i) => {
+      g.fillText(CH[(Math.random() * CH.length) | 0], i * fs, y * fs);
+      cols[i] = y * fs > h && Math.random() > .975 ? 0 : y + 1;
+    });
+  }
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  if (!still) {
+    /* It runs only while it can be seen: not in a hidden tab, not when scrolled away. */
+    let onScreen = true;
+    const run = () => { if (!tick && onScreen && !document.hidden) tick = setInterval(() => step(false), 70); };
+    const stop = () => { clearInterval(tick); tick = null; };
+    document.addEventListener("visibilitychange", () => document.hidden ? stop() : run());
+    const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; onScreen ? run() : stop(); });
+    io.observe(cv);
+    run();
+  }
+
+  sync();
+}
+</script>
+</body>
+</html>
