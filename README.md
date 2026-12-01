@@ -5,8 +5,8 @@ spacing, corners), base styles and components, built from the Mimers Brain web U
 
 ![The kit's preview page: the knobs for theme, skin, accent, icons, fonts and corners, beside a Mimers Brain screen built with the kit](docs/preview.png)
 
-Status: **in use**. The decisions are made (see Decisions on the preview page), and Mimers Brain
-runs on the kit. To move another app to the kit, follow
+Status: **in use**. The decisions are made (see Decisions on the preview page), and all
+ten apps in [Apps that use the kit](#apps-that-use-the-kit) run on it. To move another app to the kit, follow
 [Moving an app to the kit](#moving-an-app-to-the-kit) below.
 
 Version: see [`VERSION`](VERSION). Repository: https://github.com/Snille/Snilles-WebUI-Kit (private).
@@ -203,10 +203,10 @@ files nothing uses any more. Keep a logo the page shows in its header.
 | Pointer Service | `pointer-service/web/kit/`, favicons in `web/`; `src/server.js` serves every file in `web/kit/` whose type it knows (a new file type must be added to `kitTypes`) |
 | Prompt Studio | `Prompt Studio/web/kit/`, served under `/static/`, favicons in `web/`; `web_app.py` adds `.woff2` to `mimetypes`, and its theme and accent come from its own Settings, so it does not load `snille-theme.js` |
 | Proxmox Notes | `Proxmox-Notes-MCP/src/web/kit/`, favicons in `src/web/`; its theme (dark, light or follow the system) comes from its own Settings, so it loads its own `theme.js` instead of `snille-theme.js`. Font Awesome stays for the icons inside a Note, which Proxmox shows |
+| Storage System | `Storagesystem-base/web/kit/`, favicons in `web/`; `src/server.js` serves every file in `web/kit/` whose type it knows (a new file type must be added to `kitAssets`) |
 | Voice Studio | `TTS-Serve/wyoming_tts_serve/static/kit/`, served under `static/` with relative paths; favicons in `static/` (`favicon.ico` also at `/favicon.ico`); `web.py` teaches `.woff2` to aiohttp's own type table |
 
-Apps with a favicon ready in `favicons/` but not moved yet:
-Storage System.
+Every app with a favicon in `favicons/` now runs on the kit.
 
 To update an app, run `tools/copy_kit.py` again and commit the app.
 
