@@ -146,6 +146,11 @@ buttons and active chips.
 - **Small `select`s** (a sort menu in a heading) need `min-height: 0`.
 - **Class names the kit also uses** (`.facet`, `.swatch`, `.logo`) may pick up
   kit spacing; check them and override in the app where the layout differs.
+- **A strict Content-Security-Policy** (Infrastructure Gateway has one) needs
+  `font-src 'self'` for the kit fonts. `icons.js` sets its style through the DOM,
+  which `style-src 'self'` allows.
+- **`.panel + .panel` margins** in the app also hit panels that sit side by side
+  in a grid row, so one starts lower: reset the margin for grid children.
 - **`hidden`** always hides (the kit has `[hidden] { display: none !important; }`).
 - **A page opened from disk** (`file://`) works: icons come from `kit/icons.js`
   and a logo should be an inline `<svg class="brand-mark">`, not a CSS mask or
@@ -191,8 +196,9 @@ files nothing uses any more. Keep a logo the page shows in its header.
 | --- | --- |
 | Mimers Brain | `Mimers-Brain/server/public/kit/`, favicons in `server/public/` (its theme and accent come from its own Settings, so it does not load `snille-theme.js`) |
 | Avatar Studio | `avatar-studio/avatar-webui/static/kit/`, favicons in `avatar-webui/static/` |
+| Infrastructure Gateway | `infrastructure-gateway/src/kit/`, favicons in `src/icons/`; each kit file is served from the route table in `src/admin.mjs`, so a new kit file must be added there |
 
-Apps with a favicon ready in `favicons/` but not moved yet: Infrastructure Gateway,
+Apps with a favicon ready in `favicons/` but not moved yet:
 Label Service, Label Studio, Prompt Studio, Proxmox Notes, Storage System, Voice Studio, Pointer Service.
 
 To update an app, run `tools/copy_kit.py` again and commit the app.

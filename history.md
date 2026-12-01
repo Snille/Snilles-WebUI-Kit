@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 0.4.1 (2026-12-01)
+
+- Infrastructure Gateway runs on the kit; the README lists it with the other apps.
+- The move guide warns about a strict Content-Security-Policy (fonts need `font-src 'self'`) and about sibling margins that push one panel in a grid row down.
+
 ## 0.4.0 (2026-11-30)
 
 - The kit is in git, in the private repository Snille/Snilles-WebUI-Kit. The README has a step-by-step guide for moving an app to the kit.
