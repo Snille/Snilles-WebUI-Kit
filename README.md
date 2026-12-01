@@ -190,8 +190,9 @@ files nothing uses any more. Keep a logo the page shows in its header.
 | App | Where the copy lives |
 | --- | --- |
 | Mimers Brain | `Mimers-Brain/server/public/kit/`, favicons in `server/public/` (its theme and accent come from its own Settings, so it does not load `snille-theme.js`) |
+| Avatar Studio | `avatar-studio/avatar-webui/static/kit/`, favicons in `avatar-webui/static/` |
 
-Apps with a favicon ready in `favicons/` but not moved yet: Avatar Studio, Infrastructure Gateway,
+Apps with a favicon ready in `favicons/` but not moved yet: Infrastructure Gateway,
 Label Service, Label Studio, Prompt Studio, Proxmox Notes, Storage System, Voice Studio, Pointer Service.
 
 To update an app, run `tools/copy_kit.py` again and commit the app.
