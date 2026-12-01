@@ -5,6 +5,10 @@ Add a name to ICONS (as on https://lucide.dev/icons) and run:
 
     python tools/build_icons.py
 
+When unpkg.com cannot be reached, add --offline: the icons then come from
+assets/lucide-all.js (the same Lucide version), and that file and the licence
+are left as they are.
+
 The icons come from the lucide-static package at a fixed version, so a rebuild
 gives the same files. Load kit/icons.js at the end of <body>, then use an icon with:
 
@@ -35,6 +39,9 @@ ICONS = sorted({
     # app symbols for favicons
     "brain", "wand-sparkles", "package", "gauge", "notebook-pen", "audio-lines", "scan-face",
     "network", "printer", "mic", "crosshair",
+    # label editor (Label Studio)
+    "mouse-pointer-2", "type", "slash", "square", "circle", "barcode", "qr-code",
+    "calendar-clock", "undo-2", "redo-2", "zoom-in", "zoom-out", "clipboard-paste", "scan-line",
 })
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -65,7 +72,19 @@ def fetch(url: str) -> str:
         return r.read().decode("utf-8")
 
 
+def offline_symbol(name: str) -> str:
+    found = re.search(rf'<symbol id="all-{re.escape(name)}" viewBox="0 0 24 24">(.*?)</symbol>', OFFLINE[0])
+    if not found:
+        raise ValueError(f"{name}: not in {ALL.relative_to(ROOT)}")
+    return f'<symbol id="lucide-{name}" viewBox="0 0 24 24">{found.group(1)}</symbol>'
+
+
+OFFLINE: list = []
+
+
 def symbol(name: str) -> str:
+    if OFFLINE:
+        return offline_symbol(name)
     svg = fetch(f"{BASE}/icons/{name}.svg")
     body = re.search(r"<svg[^>]*>(.*)</svg>", svg, re.S)
     if not body:
@@ -76,6 +95,8 @@ def symbol(name: str) -> str:
 
 
 def main() -> int:
+    if "--offline" in sys.argv[1:]:
+        OFFLINE.append(json.loads(ALL.read_text(encoding="utf-8").split("window.LUCIDE_ALL = ", 1)[1].rstrip().rstrip(";")))
     symbols = [symbol(n) for n in ICONS]
     sprite = (
         '<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" '
@@ -109,9 +130,11 @@ def main() -> int:
         "})();\n",
         encoding="utf-8",
     )
-    LICENSE.write_text(fetch(f"{BASE}/LICENSE"), encoding="utf-8")
     print(f"{len(symbols)} icons -> {OUT.relative_to(ROOT)} ({OUT.stat().st_size} bytes), "
           f"{JS.relative_to(ROOT)} ({JS.stat().st_size} bytes)")
+    if OFFLINE:
+        return 0
+    LICENSE.write_text(fetch(f"{BASE}/LICENSE"), encoding="utf-8")
     print(f"{build_all()} icons in all -> {ALL.relative_to(ROOT)} ({ALL.stat().st_size} bytes, preview only)")
     return 0
 

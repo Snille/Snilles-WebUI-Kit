@@ -164,6 +164,7 @@ buttons and active chips.
   icon; copy that pattern.
 - Put icons beside text, not inside an element whose text the app reads back
   or translates (a translated heading's `textContent` replaces its children).
+- Add `--offline` to `build_icons.py` when unpkg.com cannot be reached.
 - Find names on the preview page (Icons & fonts, "Lucide icons", untick "Only the
   icons in the kit") or at https://lucide.dev/icons. A name not yet in the kit:
   add it to `ICONS` in `tools/build_icons.py`, run it, run `copy_kit.py` again.
@@ -197,9 +198,11 @@ files nothing uses any more. Keep a logo the page shows in its header.
 | Mimers Brain | `Mimers-Brain/server/public/kit/`, favicons in `server/public/` (its theme and accent come from its own Settings, so it does not load `snille-theme.js`) |
 | Avatar Studio | `avatar-studio/avatar-webui/static/kit/`, favicons in `avatar-webui/static/` |
 | Infrastructure Gateway | `infrastructure-gateway/src/kit/`, favicons in `src/icons/`; each kit file is served from the route table in `src/admin.mjs`, so a new kit file must be added there |
+| Label Service | `label-service/web/kit/`, favicons in `web/`; `src/server.js` serves every file in `web/kit/` whose type it knows (a new file type must be added to `kitTypes`) |
+| Label Studio | `label-studio/public/kit/`, favicons in `public/`; Vite copies `public/` into the build, and the server's type table must know each kit file type |
 
 Apps with a favicon ready in `favicons/` but not moved yet:
-Label Service, Label Studio, Prompt Studio, Proxmox Notes, Storage System, Voice Studio, Pointer Service.
+Prompt Studio, Proxmox Notes, Storage System, Voice Studio, Pointer Service.
 
 To update an app, run `tools/copy_kit.py` again and commit the app.
 

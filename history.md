@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 0.4.2 (2026-12-01)
+
+- Label Service and Label Studio run on the kit; the README lists them with the other apps.
+- Icons for a drawing editor: `mouse-pointer-2`, `type`, `slash`, `square`, `circle`, `barcode`, `qr-code`, `calendar-clock`, `undo-2`, `redo-2`, `zoom-in`, `zoom-out`, `clipboard-paste` and `scan-line` (91 in all).
+- `tools/build_icons.py --offline` builds the icons from `assets/lucide-all.js` (the same Lucide version) when unpkg.com cannot be reached.
+
 ## 0.4.1 (2026-12-01)
 
 - Infrastructure Gateway runs on the kit; the README lists it with the other apps.
