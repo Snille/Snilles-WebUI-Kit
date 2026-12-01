@@ -200,12 +200,13 @@ files nothing uses any more. Keep a logo the page shows in its header.
 | Infrastructure Gateway | `infrastructure-gateway/src/kit/`, favicons in `src/icons/`; each kit file is served from the route table in `src/admin.mjs`, so a new kit file must be added there |
 | Label Service | `label-service/web/kit/`, favicons in `web/`; `src/server.js` serves every file in `web/kit/` whose type it knows (a new file type must be added to `kitTypes`) |
 | Label Studio | `label-studio/public/kit/`, favicons in `public/`; Vite copies `public/` into the build, and the server's type table must know each kit file type |
+| Pointer Service | `pointer-service/web/kit/`, favicons in `web/`; `src/server.js` serves every file in `web/kit/` whose type it knows (a new file type must be added to `kitTypes`) |
 | Prompt Studio | `Prompt Studio/web/kit/`, served under `/static/`, favicons in `web/`; `web_app.py` adds `.woff2` to `mimetypes`, and its theme and accent come from its own Settings, so it does not load `snille-theme.js` |
 | Proxmox Notes | `Proxmox-Notes-MCP/src/web/kit/`, favicons in `src/web/`; its theme (dark, light or follow the system) comes from its own Settings, so it loads its own `theme.js` instead of `snille-theme.js`. Font Awesome stays for the icons inside a Note, which Proxmox shows |
 | Voice Studio | `TTS-Serve/wyoming_tts_serve/static/kit/`, served under `static/` with relative paths; favicons in `static/` (`favicon.ico` also at `/favicon.ico`); `web.py` teaches `.woff2` to aiohttp's own type table |
 
 Apps with a favicon ready in `favicons/` but not moved yet:
-Storage System, Pointer Service.
+Storage System.
 
 To update an app, run `tools/copy_kit.py` again and commit the app.
 
