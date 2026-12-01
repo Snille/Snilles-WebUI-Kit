@@ -42,6 +42,9 @@ ICONS = sorted({
     # label editor (Label Studio)
     "mouse-pointer-2", "type", "slash", "square", "circle", "barcode", "qr-code",
     "calendar-clock", "undo-2", "redo-2", "zoom-in", "zoom-out", "clipboard-paste", "scan-line",
+    # Proxmox Notes
+    "file-plus", "rotate-ccw", "sun-moon", "badge-check", "plug", "layout-dashboard",
+    "square-check", "file-archive", "file-code", "globe", "arrow-up", "arrow-down", "box", "monitor",
 })
 
 ROOT = Path(__file__).resolve().parent.parent

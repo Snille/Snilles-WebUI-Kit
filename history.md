@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 0.4.3 (2026-12-01)
+
+- Proxmox Notes runs on the kit; the README lists it with the other apps.
+- Icons for Proxmox Notes: `file-plus`, `rotate-ccw`, `sun-moon`, `badge-check`, `plug`, `layout-dashboard`, `square-check`, `file-archive`, `file-code`, `globe`, `arrow-up`, `arrow-down`, `box` and `monitor` (105 in all).
+
 ## 0.4.2 (2026-12-01)
 
 - Label Service and Label Studio run on the kit; the README lists them with the other apps.

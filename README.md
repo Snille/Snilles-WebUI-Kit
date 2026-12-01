@@ -201,9 +201,10 @@ files nothing uses any more. Keep a logo the page shows in its header.
 | Label Service | `label-service/web/kit/`, favicons in `web/`; `src/server.js` serves every file in `web/kit/` whose type it knows (a new file type must be added to `kitTypes`) |
 | Label Studio | `label-studio/public/kit/`, favicons in `public/`; Vite copies `public/` into the build, and the server's type table must know each kit file type |
 | Prompt Studio | `Prompt Studio/web/kit/`, served under `/static/`, favicons in `web/`; `web_app.py` adds `.woff2` to `mimetypes`, and its theme and accent come from its own Settings, so it does not load `snille-theme.js` |
+| Proxmox Notes | `Proxmox-Notes-MCP/src/web/kit/`, favicons in `src/web/`; its theme (dark, light or follow the system) comes from its own Settings, so it loads its own `theme.js` instead of `snille-theme.js`. Font Awesome stays for the icons inside a Note, which Proxmox shows |
 
 Apps with a favicon ready in `favicons/` but not moved yet:
-Proxmox Notes, Storage System, Voice Studio, Pointer Service.
+Storage System, Voice Studio, Pointer Service.
 
 To update an app, run `tools/copy_kit.py` again and commit the app.
 
