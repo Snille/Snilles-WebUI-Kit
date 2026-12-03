@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 0.4.4 (2026-12-03)
+
+- The Aktier pages (Utdelningskollen and Bevakningslistan, static files opened from disk) run on the kit; the README lists them with the other apps.
+- Favicon for Aktier: `coins` on the Snille plate, in `favicons/aktier/`.
+
 ## 0.4.3 (2026-12-01)
 
 - Proxmox Notes runs on the kit; the README lists it with the other apps.

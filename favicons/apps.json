@@ -10,6 +10,7 @@
     { "name": "Proxmox Notes", "slug": "proxmox-notes", "icon": "notebook-pen", "skin": "snille" },
     { "name": "Storage System", "slug": "storage-system", "icon": "package", "skin": "snille" },
     { "name": "Voice Studio", "slug": "voice-studio", "icon": "mic", "skin": "snille" },
-    { "name": "Pointer Service", "slug": "pointer-service", "icon": "crosshair", "skin": "snille" }
+    { "name": "Pointer Service", "slug": "pointer-service", "icon": "crosshair", "skin": "snille" },
+    { "name": "Aktier", "slug": "aktier", "icon": "coins", "skin": "snille" }
   ]
 }

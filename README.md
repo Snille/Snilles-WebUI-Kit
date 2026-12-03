@@ -6,7 +6,7 @@ spacing, corners), base styles and components, built from the Mimers Brain web U
 ![The kit's preview page: the knobs for theme, skin, accent, icons, fonts and corners, beside a Mimers Brain screen built with the kit](docs/preview.png)
 
 Status: **in use**. The decisions are made (see Decisions on the preview page), and all
-ten apps in [Apps that use the kit](#apps-that-use-the-kit) run on it. To move another app to the kit, follow
+eleven apps in [Apps that use the kit](#apps-that-use-the-kit) run on it. To move another app to the kit, follow
 [Moving an app to the kit](#moving-an-app-to-the-kit) below.
 
 Version: see [`VERSION`](VERSION). Repository: https://github.com/Snille/Snilles-WebUI-Kit (private).
@@ -173,7 +173,7 @@ buttons and active chips.
 
 ### 7. Favicon
 
-The app's folder name is in `favicons/apps.json` (ten apps are there already;
+The app's folder name is in `favicons/apps.json` (eleven apps are there already;
 add one if not: name, folder name, Lucide symbol, skin) and run
 `python tools/build_favicons.py`. Copy `favicon.ico`, `favicon.svg` and
 `apple-touch-icon.png` from `favicons/<app>/` to the app's web root, replace the
@@ -196,6 +196,7 @@ files nothing uses any more. Keep a logo the page shows in its header.
 | App | Where the copy lives |
 | --- | --- |
 | Mimers Brain | `Mimers-Brain/server/public/kit/`, favicons in `server/public/` (its theme and accent come from its own Settings, so it does not load `snille-theme.js`) |
+| Aktier | `Aktier/kit/` (static pages opened from disk, with relative paths), favicons and the shared layout `aktier.css` in `Aktier/` |
 | Avatar Studio | `avatar-studio/avatar-webui/static/kit/`, favicons in `avatar-webui/static/` |
 | Infrastructure Gateway | `infrastructure-gateway/src/kit/`, favicons in `src/icons/`; each kit file is served from the route table in `src/admin.mjs`, so a new kit file must be added there |
 | Label Service | `label-service/web/kit/`, favicons in `web/`; `src/server.js` serves every file in `web/kit/` whose type it knows (a new file type must be added to `kitTypes`) |
