@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 0.4.5 (2026-12-03)
+
+- The Complete Systems Map (a static page, opened from disk or a plain file server) runs on the kit; the README lists it with the other apps.
+- Favicon for the Complete Systems Map: `waypoints` on the Snille plate, in `favicons/complete-systems-map/`.
+- Icons for the map: `cloud`, `router`, `container`, `radio-tower`, `signal`, `gamepad-2`, `workflow`, `music`, `speaker`, `battery-charging`, `laptop`, `smartphone`, `hard-drive`, `radio`, `book-open`, `sparkles`, `shuffle`, `maximize`, `waypoints`, `cctv` and `github` (126 in all).
+
 ## 0.4.4 (2026-12-03)
 
 - The Aktier pages (Utdelningskollen and Bevakningslistan, static files opened from disk) run on the kit; the README lists them with the other apps.

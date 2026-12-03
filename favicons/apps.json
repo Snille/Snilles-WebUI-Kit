@@ -11,6 +11,7 @@
     { "name": "Storage System", "slug": "storage-system", "icon": "package", "skin": "snille" },
     { "name": "Voice Studio", "slug": "voice-studio", "icon": "mic", "skin": "snille" },
     { "name": "Pointer Service", "slug": "pointer-service", "icon": "crosshair", "skin": "snille" },
-    { "name": "Aktier", "slug": "aktier", "icon": "coins", "skin": "snille" }
+    { "name": "Aktier", "slug": "aktier", "icon": "coins", "skin": "snille" },
+    { "name": "Complete Systems Map", "slug": "complete-systems-map", "icon": "waypoints", "skin": "snille" }
   ]
 }

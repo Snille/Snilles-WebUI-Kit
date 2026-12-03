@@ -45,6 +45,10 @@ ICONS = sorted({
     # Proxmox Notes
     "file-plus", "rotate-ccw", "sun-moon", "badge-check", "plug", "layout-dashboard",
     "square-check", "file-archive", "file-code", "globe", "arrow-up", "arrow-down", "box", "monitor",
+    # Complete Systems Map
+    "cloud", "router", "container", "radio-tower", "signal", "gamepad-2", "workflow", "music",
+    "speaker", "battery-charging", "laptop", "smartphone", "hard-drive", "radio", "book-open",
+    "sparkles", "shuffle", "maximize", "waypoints", "cctv", "github",
 })
 
 ROOT = Path(__file__).resolve().parent.parent
