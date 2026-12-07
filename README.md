@@ -9,8 +9,7 @@ Status: **in use**. The decisions are made (see Decisions on the preview page), 
 twelve apps in [Apps that use the kit](#apps-that-use-the-kit) run on it. To move another app to the kit, follow
 [Moving an app to the kit](#moving-an-app-to-the-kit) below.
 
-Version: see [`VERSION`](VERSION). Repository: https://github.com/Snille/Snilles-WebUI-Kit (private).
-Local checkout: `C:\Users\eripet\Coding\Snilles WebUI Kit`.
+Version: see [`VERSION`](VERSION). Repository: https://github.com/Snille/Snilles-WebUI-Kit.
 
 ## Files
 
@@ -68,7 +67,7 @@ Copy the app's folder to the app's web root and put this in its `<head>`:
 
 This is the checklist for a session that is told "move this app's interface to
 the WebUI Kit". Work in the app's repository; read and change the kit only here,
-in `C:\Users\eripet\Coding\Snilles WebUI Kit`. Mimers Brain is the worked
+in this repository. Mimers Brain is the worked
 example: its commits `13604c6` (the move) and `25c631b` (favicon) show every step.
 
 ### 1. Look before you change anything
