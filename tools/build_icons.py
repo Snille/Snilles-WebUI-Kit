@@ -49,6 +49,9 @@ ICONS = sorted({
     "cloud", "router", "container", "radio-tower", "signal", "gamepad-2", "workflow", "music",
     "speaker", "battery-charging", "laptop", "smartphone", "hard-drive", "radio", "book-open",
     "sparkles", "shuffle", "maximize", "waypoints", "cctv", "github",
+    # commands (from Star Trade Alliance)
+    "wrench", "paint-roller", "shield-plus", "flag", "percent", "warehouse", "swords", "radar",
+    "chevrons-up", "clipboard-list", "package-check", "user-plus", "user-minus", "user-check",
 })
 
 ROOT = Path(__file__).resolve().parent.parent

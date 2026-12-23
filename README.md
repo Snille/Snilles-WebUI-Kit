@@ -6,7 +6,7 @@ spacing, corners), base styles and components, built from the Mimers Brain web U
 ![The kit's preview page: the knobs for theme, skin, accent, icons, fonts and corners, beside a Mimers Brain screen built with the kit](docs/preview.png)
 
 Status: **in use**. The decisions are made (see Decisions on the preview page), and all
-twelve apps in [Apps that use the kit](#apps-that-use-the-kit) run on it. To move another app to the kit, follow
+thirteen apps in [Apps that use the kit](#apps-that-use-the-kit) run on it. To move another app to the kit, follow
 [Moving an app to the kit](#moving-an-app-to-the-kit) below.
 
 Version: see [`VERSION`](VERSION). Repository: https://github.com/Snille/Snilles-WebUI-Kit.
@@ -172,7 +172,7 @@ buttons and active chips.
 
 ### 7. Favicon
 
-The app's folder name is in `favicons/apps.json` (twelve apps are there already;
+The app's folder name is in `favicons/apps.json` (thirteen apps are there already;
 add one if not: name, folder name, Lucide symbol, skin) and run
 `python tools/build_favicons.py`. Copy `favicon.ico`, `favicon.svg` and
 `apple-touch-icon.png` from `favicons/<app>/` to the app's web root, replace the
@@ -206,6 +206,7 @@ files nothing uses any more. Keep a logo the page shows in its header.
 | Storage System | `Storagesystem-base/web/kit/`, favicons in `web/`; `src/server.js` serves every file in `web/kit/` whose type it knows (a new file type must be added to `kitAssets`) |
 | Voice Studio | `TTS-Serve/wyoming_tts_serve/static/kit/`, served under `static/` with relative paths; favicons in `static/` (`favicon.ico` also at `/favicon.ico`); `web.py` teaches `.woff2` to aiohttp's own type table |
 | Complete Systems Map | `Complete Systems Map/kit/` (static page with relative paths), favicons in the same folder; the graph draws kit icons as images, so `index.html` turns the tokens into plain colours on a canvas first |
+| Star Trade Alliance | `Star Trade Alliance/public/kit/`, favicons in `public/`; it uses the kit icons and draws a few icons of its own for things that only exist in the game, in `public/glyphs.js` |
 
 Every app with a favicon in `favicons/` now runs on the kit.
 

@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 0.4.6 (2026-12-23)
+
+- Star Trade Alliance (a browser game) runs on the kit; the README lists it with the other apps.
+- Favicon for Star Trade Alliance: `waypoints` on the Snille plate, in `favicons/star-trade-alliance/`.
+- Icons for commands: `wrench`, `paint-roller`, `shield-plus`, `flag`, `percent`, `warehouse`, `swords`, `radar`, `chevrons-up`, `clipboard-list`, `package-check`, `user-plus`, `user-minus` and `user-check` (140 in all).
+
 ## 0.4.5 (2026-12-03)
 
 - The Complete Systems Map (a static page, opened from disk or a plain file server) runs on the kit; the README lists it with the other apps.
